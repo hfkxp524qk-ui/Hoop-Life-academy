@@ -1,0 +1,802 @@
+# Hoop-Life-academy
+HLA Official website
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoop Life Academy – Youth Basketball Training | Fontana, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,900;1,700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#f07000;
+  --orange2:#ff8c00;
+  --black:#111010;
+  --darkgray:#1a1a1a;
+  --gray:#2a2a2a;
+  --text:#e8e8e8;
+  --muted:#888;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--black);
+  color:var(--text);
+  font-family:'Barlow',sans-serif;
+  overflow-x:hidden;
+}
+
+/* ═══ NAV ═══ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(17,16,16,0.95);
+  border-bottom:2px solid var(--orange);
+  padding:14px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  backdrop-filter:blur(10px);
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.6rem;letter-spacing:3px;color:#fff;
+}
+.nav-logo span{color:var(--orange);}
+.nav-links{display:flex;gap:24px;}
+.nav-links a{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.85rem;font-weight:600;letter-spacing:2px;
+  color:var(--muted);text-decoration:none;text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--orange);}
+.nav-cta{
+  background:var(--orange);color:#000;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.85rem;font-weight:700;letter-spacing:2px;
+  padding:8px 18px;border-radius:3px;text-decoration:none;
+  transition:all 0.2s;white-space:nowrap;
+}
+.nav-cta:hover{background:var(--orange2);transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--orange);}
+
+/* ═══ HERO ═══ */
+#hero{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 70% 40%, rgba(240,112,0,0.12) 0%, transparent 60%),
+    linear-gradient(180deg, #0d0d0d 0%, #111010 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  padding:100px 24px 60px;
+  position:relative;overflow:hidden;
+}
+/* basketball SVG watermark */
+#hero::before{
+  content:'';
+  position:absolute;
+  width:600px;height:600px;
+  border-radius:50%;
+  border:2px solid rgba(240,112,0,0.07);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+#hero::after{
+  content:'';
+  position:absolute;
+  width:600px;height:600px;
+  border-radius:50%;
+  border:40px solid transparent;
+  border-top:2px solid rgba(240,112,0,0.06);
+  border-bottom:2px solid rgba(240,112,0,0.06);
+  top:50%;left:50%;transform:translate(-50%,-50%) rotate(30deg);
+  pointer-events:none;
+}
+.hero-badge{
+  background:var(--orange);
+  color:#000;font-family:'Barlow Condensed',sans-serif;
+  font-size:0.85rem;font-weight:700;letter-spacing:3px;
+  padding:8px 20px;border-radius:2px;margin-bottom:28px;
+  display:inline-block;
+  animation:fadeDown 0.6s ease both;
+}
+.hero-h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(5rem,18vw,11rem);
+  line-height:0.88;
+  letter-spacing:2px;
+  animation:fadeUp 0.7s ease both 0.1s;
+}
+.hero-h1 .orange{color:var(--orange);}
+.hero-sub{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.1rem;font-weight:300;letter-spacing:6px;
+  color:var(--muted);text-transform:uppercase;
+  margin:16px 0 36px;
+  animation:fadeUp 0.7s ease both 0.2s;
+}
+.hero-actions{
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp 0.7s ease both 0.3s;
+}
+.btn-primary{
+  background:var(--orange);color:#000;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1rem;font-weight:700;letter-spacing:3px;
+  padding:14px 32px;border-radius:3px;text-decoration:none;
+  transition:all 0.2s;border:none;cursor:pointer;
+}
+.btn-primary:hover{background:var(--orange2);transform:translateY(-2px);box-shadow:0 8px 30px rgba(240,112,0,0.35);}
+.btn-outline{
+  background:transparent;color:#fff;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1rem;font-weight:700;letter-spacing:3px;
+  padding:14px 32px;border-radius:3px;text-decoration:none;
+  border:2px solid rgba(255,255,255,0.25);
+  transition:all 0.2s;
+}
+.btn-outline:hover{border-color:var(--orange);color:var(--orange);}
+.hero-strip{
+  position:absolute;bottom:0;left:0;right:0;
+  height:5px;background:linear-gradient(90deg,transparent,var(--orange),transparent);
+}
+.spots-bar{
+  margin-top:40px;
+  border:1px solid rgba(240,112,0,0.35);
+  padding:10px 22px;border-radius:2px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.82rem;letter-spacing:3px;color:var(--orange);
+  display:inline-flex;align-items:center;gap:8px;
+  animation:fadeUp 0.7s ease both 0.4s;
+}
+.spots-bar::before{content:'';display:block;width:6px;height:6px;border-radius:50%;background:var(--orange);animation:blink 1.2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+
+/* ═══ SECTION BASE ═══ */
+section{padding:80px 24px;}
+.section-inner{max-width:1000px;margin:0 auto;}
+.section-label{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.75rem;font-weight:700;letter-spacing:5px;
+  color:var(--orange);text-transform:uppercase;
+  margin-bottom:14px;
+}
+.section-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.5rem,7vw,4.5rem);
+  letter-spacing:2px;line-height:1;
+  margin-bottom:24px;
+}
+.section-title span{color:var(--orange);}
+.divider{
+  width:60px;height:3px;background:var(--orange);
+  margin-bottom:32px;
+}
+
+/* ═══ QUOTE BAND ═══ */
+.quote-band{
+  background:var(--orange);
+  padding:40px 24px;text-align:center;
+}
+.quote-band blockquote{
+  max-width:800px;margin:0 auto;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(1.3rem,3.5vw,2rem);
+  font-style:italic;font-weight:700;
+  color:#000;line-height:1.4;
+}
+.quote-band blockquote::before{content:'"';font-size:3rem;line-height:0;vertical-align:-0.4em;margin-right:4px;opacity:0.4;}
+
+/* ═══ ABOUT ═══ */
+#about{background:var(--darkgray);}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:48px;align-items:center;
+}
+.about-text p{
+  font-size:1.05rem;line-height:1.8;color:#bbb;margin-bottom:16px;
+}
+.about-text p strong{color:#fff;}
+.about-visual{
+  position:relative;
+  background:var(--gray);
+  border:2px solid rgba(240,112,0,0.3);
+  border-radius:4px;
+  padding:40px 30px;
+  text-align:center;
+  overflow:hidden;
+}
+.about-visual::before{
+  content:'🏀';font-size:8rem;
+  position:absolute;top:-20px;right:-20px;opacity:0.06;
+}
+.stat-row{display:flex;justify-content:space-around;margin-top:10px;}
+.stat{text-align:center;}
+.stat-num{
+  font-family:'Bebas Neue',sans-serif;font-size:3.5rem;
+  color:var(--orange);line-height:1;
+}
+.stat-label{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.75rem;letter-spacing:3px;color:var(--muted);
+  text-transform:uppercase;margin-top:4px;
+}
+
+/* ═══ AGE GROUPS ═══ */
+#groups{background:var(--black);}
+.groups-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;margin-top:40px;
+}
+.group-card{
+  background:var(--darkgray);
+  padding:40px 28px;
+  border-top:4px solid var(--orange);
+  position:relative;overflow:hidden;
+  transition:all 0.25s;
+}
+.group-card:hover{background:var(--gray);transform:translateY(-4px);}
+.group-card::before{
+  content:attr(data-level);
+  font-family:'Bebas Neue',sans-serif;
+  font-size:5rem;color:rgba(240,112,0,0.04);
+  position:absolute;bottom:-10px;right:10px;letter-spacing:2px;
+  pointer-events:none;
+}
+.group-ages{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:4.5rem;color:#fff;line-height:1;margin-bottom:6px;
+}
+.group-level{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.75rem;font-weight:700;letter-spacing:4px;
+  color:var(--orange);text-transform:uppercase;margin-bottom:16px;
+}
+.group-desc{font-size:0.95rem;line-height:1.6;color:#999;}
+
+/* ═══ WHAT WE OFFER ═══ */
+#offer{background:var(--darkgray);}
+.offer-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:48px;margin-top:16px;
+}
+.offer-col h3{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.78rem;font-weight:700;letter-spacing:5px;
+  color:var(--orange);text-transform:uppercase;
+  margin-bottom:20px;
+}
+.offer-list{list-style:none;}
+.offer-list li{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.05);
+  font-size:0.95rem;line-height:1.5;color:#bbb;
+}
+.offer-list li::before{
+  content:'▶';color:var(--orange);font-size:0.6rem;
+  margin-top:4px;flex-shrink:0;
+}
+
+/* ═══ FREE WEEK ═══ */
+#free{background:var(--black);}
+.free-box{
+  border:2px solid var(--orange);
+  padding:60px 48px;
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:1fr auto;
+  gap:40px;align-items:center;
+}
+.free-box::before{
+  content:'FREE';
+  font-family:'Bebas Neue',sans-serif;
+  font-size:18rem;color:rgba(240,112,0,0.03);
+  position:absolute;right:-20px;top:-30px;letter-spacing:-4px;
+  pointer-events:none;line-height:1;
+}
+.free-text h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2rem,6vw,3.5rem);
+  line-height:1;margin-bottom:16px;
+}
+.free-text h2 span{color:var(--orange);}
+.free-text p{font-size:1rem;line-height:1.7;color:#999;max-width:500px;}
+.free-circle{
+  width:160px;height:160px;flex-shrink:0;
+  border-radius:50%;background:var(--orange);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+}
+.free-circle .top{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.75rem;font-weight:700;letter-spacing:2px;color:#000;
+}
+.free-circle .mid{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.5rem;color:#000;line-height:1;
+}
+.free-circle .bot{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.75rem;font-weight:700;letter-spacing:2px;color:#000;
+}
+
+/* ═══ COACHES ═══ */
+#coaches{background:var(--darkgray);}
+.coaches-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:24px;margin-top:40px;
+}
+.coach-card{
+  background:var(--gray);
+  padding:32px 24px;
+  border-bottom:3px solid var(--orange);
+}
+.coach-icon{font-size:3rem;margin-bottom:16px;}
+.coach-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.5rem;letter-spacing:2px;margin-bottom:6px;
+}
+.coach-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.75rem;letter-spacing:3px;color:var(--orange);
+  text-transform:uppercase;margin-bottom:12px;
+}
+.coach-desc{font-size:0.9rem;line-height:1.6;color:#999;}
+
+/* ═══ CONTACT ═══ */
+#contact{
+  background:linear-gradient(135deg,#0d0d0d 0%,#1a0a00 100%);
+  position:relative;overflow:hidden;
+}
+#contact::before{
+  content:'';position:absolute;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(240,112,0,0.08),transparent 70%);
+  top:-100px;right:-100px;pointer-events:none;
+}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:60px;align-items:start;
+}
+.contact-info h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2rem,5vw,3.5rem);
+  line-height:1;margin-bottom:24px;
+}
+.contact-info h2 span{color:var(--orange);}
+.contact-item{
+  display:flex;gap:16px;align-items:center;
+  padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.contact-icon{
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(240,112,0,0.12);border:1px solid rgba(240,112,0,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.contact-label{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.7rem;letter-spacing:3px;color:var(--muted);
+  text-transform:uppercase;margin-bottom:2px;
+}
+.contact-value{
+  font-size:1.1rem;font-weight:600;color:#fff;
+}
+.contact-value a{color:#fff;text-decoration:none;transition:color 0.2s;}
+.contact-value a:hover{color:var(--orange);}
+
+/* FORM */
+.contact-form{background:var(--darkgray);padding:36px;border-radius:4px;}
+.contact-form h3{
+  font-family:'Bebas Neue',sans-serif;font-size:1.6rem;
+  letter-spacing:2px;margin-bottom:6px;
+}
+.contact-form p{font-size:0.85rem;color:var(--muted);margin-bottom:24px;}
+.form-group{margin-bottom:16px;}
+.form-group label{
+  display:block;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.72rem;letter-spacing:3px;color:var(--orange);
+  text-transform:uppercase;margin-bottom:6px;
+}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;background:#111;border:1px solid #333;
+  color:#fff;padding:12px 14px;border-radius:3px;
+  font-family:'Barlow',sans-serif;font-size:0.95rem;
+  transition:border-color 0.2s;outline:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--orange);}
+.form-group select option{background:#111;}
+.form-group textarea{resize:vertical;min-height:100px;}
+.form-submit{
+  width:100%;background:var(--orange);color:#000;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1rem;font-weight:700;letter-spacing:3px;
+  padding:14px;border:none;border-radius:3px;cursor:pointer;
+  transition:all 0.2s;text-transform:uppercase;
+}
+.form-submit:hover{background:var(--orange2);transform:translateY(-1px);}
+.form-note{font-size:0.75rem;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ═══ FOOTER ═══ */
+footer{
+  background:#000;
+  border-top:2px solid rgba(240,112,0,0.2);
+  padding:32px 24px;text-align:center;
+}
+.footer-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2rem;letter-spacing:4px;color:#fff;margin-bottom:8px;
+}
+.footer-logo span{color:var(--orange);}
+.footer-sub{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.72rem;letter-spacing:4px;color:var(--muted);
+  text-transform:uppercase;margin-bottom:20px;
+}
+.footer-strip{
+  height:4px;
+  background:linear-gradient(90deg,transparent,var(--orange),transparent);
+  margin-top:24px;
+}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ═══ MOBILE ═══ */
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .mobile-menu{
+    display:none;
+    position:fixed;top:58px;left:0;right:0;
+    background:rgba(17,16,16,0.98);
+    padding:20px 24px;z-index:99;
+    border-bottom:2px solid var(--orange);
+  }
+  .mobile-menu.open{display:block;}
+  .mobile-menu a{
+    display:block;padding:14px 0;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:1.2rem;letter-spacing:3px;
+    color:#fff;text-decoration:none;
+    border-bottom:1px solid #222;
+  }
+  .about-grid,.offer-grid,.contact-grid{grid-template-columns:1fr;}
+  .groups-grid{grid-template-columns:1fr;}
+  .free-box{grid-template-columns:1fr;text-align:center;}
+  .free-circle{margin:0 auto;}
+  .free-box::before{font-size:8rem;}
+  .hero-h1{font-size:clamp(4rem,20vw,7rem);}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">HOOP <span>LIFE</span> ACADEMY</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#groups">Programs</a>
+    <a href="#offer">What We Offer</a>
+    <a href="#coaches">Coaches</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="tel:6266274365" class="nav-cta">CALL NOW</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#groups" onclick="toggleMenu()">Programs</a>
+  <a href="#offer" onclick="toggleMenu()">What We Offer</a>
+  <a href="#coaches" onclick="toggleMenu()">Coaches</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge">⭐ FIRST WEEK FREE — NO COMMITMENT</div>
+  <h1 class="hero-h1">HOOP<br><span class="orange">LIFE</span><br>ACADEMY</h1>
+  <p class="hero-sub">Youth Basketball Training Program · Fontana, CA</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">SIGN UP FREE</a>
+    <a href="#groups" class="btn-outline">SEE PROGRAMS</a>
+  </div>
+  <div class="spots-bar">ONLY 10 SPOTS PER GROUP — FILLING FAST</div>
+  <div class="hero-strip"></div>
+</section>
+
+<!-- QUOTE BAND -->
+<div class="quote-band">
+  <blockquote>Our goal wasn't to teach kids how to become pros. It started to teach kids how to become human first.</blockquote>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <div class="section-label">Who We Are</div>
+        <h2 class="section-title">MORE THAN<br>A <span>GAME</span></h2>
+        <div class="divider"></div>
+        <p>Hoop Life Academy was built right here in <strong>Fontana, California</strong> by Coach <strong>Bill Martin</strong> — a coach who believes that basketball is just the vehicle. What we're really teaching is discipline, confidence, and how to be a good human being.</p>
+        <p>Every session is small, focused, and intentional. No kid gets lost here. No kid gets benched. Every single player gets real coaching, real attention, and a real chance to grow.</p>
+        <p>Whether your kid has never touched a ball or is already playing competitively — <strong>there is a place for them here.</strong></p>
+      </div>
+      <div class="about-visual reveal">
+        <div class="section-label" style="text-align:center;margin-bottom:24px;">By The Numbers</div>
+        <div style="font-size:4rem;margin-bottom:24px;">🏀</div>
+        <div class="stat-row">
+          <div class="stat"><div class="stat-num">10</div><div class="stat-label">Max Per Group</div></div>
+          <div class="stat"><div class="stat-num">2hr</div><div class="stat-label">Sessions</div></div>
+          <div class="stat"><div class="stat-num">3</div><div class="stat-label">Programs</div></div>
+        </div>
+        <div style="margin-top:28px;padding:16px;background:rgba(240,112,0,0.08);border:1px solid rgba(240,112,0,0.2);border-radius:3px;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;letter-spacing:3px;color:var(--orange);margin-bottom:6px;">LOCATION</div>
+          <div style="font-weight:600;">📍 Your Neighborhood Court<br>Fontana, California</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGE GROUPS -->
+<section id="groups">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Programs</div>
+      <h2 class="section-title">AGE <span>GROUPS</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="groups-grid reveal">
+      <div class="group-card" data-level="BEGINNER">
+        <div class="group-ages">6–9</div>
+        <div class="group-level">Beginner</div>
+        <div class="group-desc">Fun first. We build a love for the game before anything else. Basic skills through games, movement, and competition — every session is a blast.</div>
+        <br>
+        <ul style="list-style:none;padding:0;margin-top:8px;">
+          <li style="font-size:0.85rem;color:#777;padding:4px 0;">✦ Dribbling basics</li>
+          <li style="font-size:0.85rem;color:#777;padding:4px 0;">✦ Passing & catching</li>
+          <li style="font-size:0.85rem;color:#777;padding:4px 0;">✦ Teamwork & sportsmanship</li>
+          <li style="font-size:0.85rem;color:#777;padding:4px 0;">✦ Mini-games & scrimmage</li>
+        </ul>
+      </div>
+      <div class="group-card" data-level="INTERMEDIATE">
+        <div class="group-ages">10–13</div>
+        <div class="group-level">Intermediate</div>
+        <div class="group-desc">Real skills, real positions, real court IQ. We teach the game the right way — not just how to score, but how to read the floor and make your team better.</div>
+        <br>
+        <ul style="list-style:none;padding:0;margin-top:8px;">
+          <li style="font-size:0.85rem;color:#777;padding:4px 0;">✦ Positional training</li>
+          <li style="font-size:0.85rem;color:#777;padding:4px 0;">✦ Court vision & IQ</li>
+          <li style="font-size:0.85rem;color:#777;padding:4px 0;">✦ Offensive & defensive sets</li>
+          <li style="font-size:0.85rem;color:#777;padding:4px 0;">✦ Competitive scrimmage</li>
+        </ul>
+      </div>
+      <div class="group-card" data-level="ADVANCED">
+        <div class="group-ages">14–18</div>
+        <div class="group-level">Advanced</div>
+        <div class="group-desc">High school prep and serious development. If your kid has goals — we help them chase them. College-level concepts broken down into trainable skills.</div>
+        <br>
+        <ul style="list-style:none;padding:0;margin-top:8px;">
+          <li style="font-size:0.85rem;color:#777;padding:4px 0;">✦ High school prep</li>
+          <li style="font-size:0.85rem;color:#777;padding:4px 0;">✦ Strength & conditioning</li>
+          <li style="font-size:0.85rem;color:#777;padding:4px 0;">✦ Film breakdown concepts</li>
+          <li style="font-size:0.85rem;color:#777;padding:4px 0;">✦ Leadership development</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE OFFER / WHO WE WELCOME -->
+<section id="offer">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Details</div>
+      <h2 class="section-title">WHAT WE <span>BRING</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="offer-grid reveal">
+      <div class="offer-col">
+        <h3>What We Offer</h3>
+        <ul class="offer-list">
+          <li>Small groups of 10 kids max — every child gets real attention</li>
+          <li>2 hour sessions with drills, games and scrimmage</li>
+          <li>Safe space — ALL kids welcome regardless of skill level</li>
+          <li>Special needs kids welcome and celebrated</li>
+          <li>Flexible scheduling — miss a day, make it up</li>
+          <li>Young passionate coaches kids actually look up to</li>
+          <li>Character development built into every session</li>
+        </ul>
+      </div>
+      <div class="offer-col">
+        <h3>Who We Welcome</h3>
+        <ul class="offer-list">
+          <li>Every kid regardless of skill level</li>
+          <li>Kids who struggle to fit in elsewhere</li>
+          <li>Special needs kids — welcomed and celebrated</li>
+          <li>Kids who need structure and belonging</li>
+          <li>Single parent families — reach out to us</li>
+          <li>All you need is a willingness to show up</li>
+          <li>No tryouts. No cuts. Just basketball.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FREE WEEK -->
+<section id="free">
+  <div class="section-inner">
+    <div class="free-box reveal">
+      <div class="free-text">
+        <h2>COME TRY IT.<br><span>NO RISK.</span><br>NO PRESSURE.</h2>
+        <p>Bring your kid for a full week of training on us. If they love it — great. If they want to keep going, ask us about our monthly rate. No worries if it's not a fit — we'll send kids off with something on the court either way.</p>
+        <br>
+        <a href="tel:6266274365" class="btn-primary" style="display:inline-block;margin-top:8px;">CALL BILL · (626) 627-4365</a>
+      </div>
+      <div class="free-circle">
+        <div class="top">FIRST</div>
+        <div class="mid">WEEK</div>
+        <div class="bot">FREE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COACHES -->
+<section id="coaches">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">The Team</div>
+      <h2 class="section-title">YOUR <span>COACHES</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="coaches-grid reveal">
+      <div class="coach-card">
+        <div class="coach-icon">🏀</div>
+        <div class="coach-name">Bill Martin</div>
+        <div class="coach-title">Head Coach & Founder</div>
+        <div class="coach-desc">Fontana native. Built this program from the ground up because he saw too many kids fall through the cracks. Believes basketball saves lives — and proves it every session.</div>
+      </div>
+      <div class="coach-card">
+        <div class="coach-icon">💪</div>
+        <div class="coach-name">The Staff</div>
+        <div class="coach-title">Youth Coaches</div>
+        <div class="coach-desc">Young, passionate coaches who are close enough in age that kids actually listen. They've been through it — and they're here to make sure these kids don't go through it alone.</div>
+      </div>
+      <div class="coach-card">
+        <div class="coach-icon">❤️</div>
+        <div class="coach-name">The Community</div>
+        <div class="coach-title">Fontana Families</div>
+        <div class="coach-desc">The real foundation. Hoop Life wouldn't exist without the parents, families and kids who showed up. This program grows because this community believes in it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="section-label">Get In Touch</div>
+        <h2>READY TO<br><span>RUN WITH US?</span></h2>
+        <div class="divider"></div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Call or Text</div>
+            <div class="contact-value"><a href="tel:6266274365">(626) 627-4365</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📸</div>
+          <div>
+            <div class="contact-label">Instagram</div>
+            <div class="contact-value"><a href="https://instagram.com/HoopLifeAcademy" target="_blank">@HoopLifeAcademy</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value">Your Neighborhood Court<br>Fontana, California</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⏰</div>
+          <div>
+            <div class="contact-label">Sessions</div>
+            <div class="contact-value">Flexible Scheduling<br>Ask About Times</div>
+          </div>
+        </div>
+        <br>
+        <a href="tel:6266274365" class="btn-primary" style="display:inline-block">CALL BILL NOW</a>
+      </div>
+
+      <div class="contact-form reveal">
+        <h3>SIGN YOUR KID UP</h3>
+        <p>First week is free. No commitment. Just show up.</p>
+        <div class="form-group">
+          <label>Parent Name</label>
+          <input type="text" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="(000) 000-0000">
+        </div>
+        <div class="form-group">
+          <label>Kid's Age</label>
+          <select>
+            <option value="">Select age group...</option>
+            <option>6–9 (Beginner)</option>
+            <option>10–13 (Intermediate)</option>
+            <option>14–18 (Advanced)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Anything We Should Know?</label>
+          <textarea placeholder="Special needs, schedule preferences, questions..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">CLAIM FREE WEEK →</button>
+        <p class="form-note">We'll call or text you back within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">HOOP <span>LIFE</span> ACADEMY</div>
+  <div class="footer-sub">Youth Basketball Training · Fontana, California</div>
+  <div style="font-size:0.85rem;color:var(--muted);">
+    📞 <a href="tel:6266274365" style="color:var(--orange);text-decoration:none;">(626) 627-4365</a>
+    &nbsp;·&nbsp;
+    📸 <a href="https://instagram.com/HoopLifeAcademy" target="_blank" style="color:var(--orange);text-decoration:none;">@HoopLifeAcademy</a>
+  </div>
+  <div class="footer-strip"></div>
+</footer>
+
+<script>
+// Mobile menu
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('visible'); }
+  });
+},{threshold:0.12});
+reveals.forEach(r=>observer.observe(r));
+
+// Form submit
+function submitForm(){
+  const btn = document.querySelector('.form-submit');
+  btn.textContent = '✅ SENT! WE\'LL CALL YOU SOON';
+  btn.style.background = '#00aa44';
+  btn.disabled = true;
+}
+
+// Close menu on outside click
+document.addEventListener('click',(e)=>{
+  const menu = document.getElementById('mobileMenu');
+  if(!e.target.closest('nav') && !e.target.closest('#mobileMenu')){
+    menu.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
